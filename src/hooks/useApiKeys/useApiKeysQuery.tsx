@@ -1,0 +1,27 @@
+import { useQuery } from '@tanstack/react-query';
+import { z } from 'zod';
+
+import { portalApi, schemaParse } from '@/utils';
+
+import { IApiKey, UseQueryConfig } from '@/types';
+
+const DataSchema = z.object({
+  count: z.number(),
+  rows: z.array(IApiKey),
+});
+type IApiKeysResponse = z.infer<typeof DataSchema>;
+
+type UseApiKeysQueryParams = UseQueryConfig<IApiKeysResponse>;
+
+export const useApiKeysQuery = ({
+  queryParams,
+  ...config
+}: UseApiKeysQueryParams = {}) =>
+  useQuery<IApiKeysResponse>({
+    queryKey: ['api-keys', queryParams],
+    queryFn: ({ signal }) =>
+      portalApi
+        .get('/v2/api-key', { params: queryParams, signal })
+        .then(data => schemaParse(DataSchema)(data.data)),
+    ...config,
+  });

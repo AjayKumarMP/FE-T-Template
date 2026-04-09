@@ -1,0 +1,1 @@
+export { MicVolumeVisualizer } from './MicVolumeVisualizer';

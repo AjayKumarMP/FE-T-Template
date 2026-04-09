@@ -1,0 +1,59 @@
+import { Loader, Trash2, TriangleAlert, Video } from 'lucide-react';
+
+import {
+  ILipsyncVideo,
+  IVideo,
+  LipsyncVideoStatus,
+  VideoStatus,
+} from '@/types';
+
+const getIcon = (
+  status: VideoStatus | LipsyncVideoStatus,
+  generation_progress?: IVideo['generation_progress'],
+) => {
+  switch (status) {
+    case VideoStatus.QUEUED:
+      return <Loader className="size-6 animate-spin-slow text-progress" />;
+    case VideoStatus.GENERATING:
+    case LipsyncVideoStatus.GENERATING:
+      return generation_progress ? (
+        <span className="text-base text-progress">
+          {generation_progress.split('/')[0]}%
+        </span>
+      ) : (
+        <Loader className="size-6 text-progress" />
+      );
+    case VideoStatus.ERROR:
+    case LipsyncVideoStatus.ERROR:
+      return <TriangleAlert className="size-6 text-destructive" />;
+    case VideoStatus.READY:
+    case LipsyncVideoStatus.READY:
+      return <Video className="size-6" />;
+    case VideoStatus.DELETED:
+    case LipsyncVideoStatus.DELETED:
+      return <Trash2 className="size-6 text-destructive" />;
+    default:
+      return <Video className="size-6" />;
+  }
+};
+
+export const Thumbnail = ({
+  src,
+  status,
+  progress,
+}: {
+  src: IVideo['still_image_thumbnail_url'];
+  status: IVideo['status'] | ILipsyncVideo['status'];
+  progress?: IVideo['generation_progress'];
+  lipsync_name: ILipsyncVideo['lipsync_name'];
+}) => {
+  return src ? (
+    <video
+      src={src}
+      // alt={lipsync_name || 'Lipsync thumbnail'}
+      className="max-h-13.5 object-contain"
+    />
+  ) : (
+    getIcon(status, progress)
+  );
+};

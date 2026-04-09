@@ -1,0 +1,31 @@
+export const CAROUSEL_REPLICAS = [
+  'rf4703150052',
+  'r9d30b0e55ac',
+  'r4317e64d25a',
+  'rca8a38779a8',
+  'rc2146c13e81',
+];
+
+export const FREE = [
+  ...CAROUSEL_REPLICAS,
+  'r92debe21318',
+  'r62baeccd777',
+  'r6ae5b6efc9d',
+  'r6ca16dbe104',
+  'r9fa0878977a',
+  'rb59aaad2962',
+  'rbbb0a2174fa',
+  'ra066ab28864',
+  'rb893e819756',
+  'rb91c99ba958',
+  'r2be55714a8f',
+  'r67d1c9cac37',
+  'r70c81a0519b',
+  'r68fe8906e53',
+  're578b83db13',
+  'r3a47ce45e68',
+  'r1a4e22fa0d9',
+  'r880666f8c89',
+  'r9c55f9312fb',
+  'r0a8dd87628f',
+];
